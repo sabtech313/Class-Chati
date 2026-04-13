@@ -1,0 +1,120 @@
+ <!DOCTYPE html>
+<html lang="ha">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiraPlatform - 2go Style</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e5ddd5; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .container { width: 100%; max-width: 400px; background: white; height: 90vh; position: relative; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; }
+        
+        /* Auth Styles */
+        .auth-box { padding: 30px; text-align: center; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; outline: none; }
+        button { width: 95%; padding: 12px; background: #075e54; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .link-text { font-size: 13px; color: #075e54; cursor: pointer; text-decoration: underline; }
+
+        /* Chat Styles */
+        .header { background: #075e54; color: white; padding: 15px; text-align: center; font-weight: bold; }
+        #chat-page { display: none; flex-direction: column; height: 100%; }
+        .chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; background: #e5ddd5; }
+        .msg { max-width: 75%; padding: 10px; margin: 5px; border-radius: 10px; font-size: 14px; position: relative; }
+        .sent { background: #dcf8c6; align-self: flex-end; }
+        .received { background: white; align-self: flex-start; }
+        .input-area { background: #f0f0f0; padding: 10px; display: flex; border-top: 1px solid #ccc; }
+        .input-area input { flex: 1; margin: 0; border-radius: 20px; }
+        .input-area button { width: auto; background: #075e54; border-radius: 50%; margin-left: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. LOGIN FORM -->
+    <div id="login-page" class="auth-box">
+        <h2 style="color: #075e54;">Shiga Hira</h2>
+        <input type="text" id="l-user" placeholder="Sunan ka">
+        <input type="password" id="l-pass" placeholder="Lambar Sirri">
+        <button onclick="login()">SHIGA</button>
+        <p class="link-text" onclick="showPage('reg-page')">Bani da account (Register)</p>
+        <p class="link-text" onclick="showPage('forgot-page')">Na mance password</p>
+    </div>
+
+    <!-- 2. REGISTER FORM -->
+    <div id="reg-page" class="auth-box" style="display:none;">
+        <h2 style="color: #075e54;">Sabon Account</h2>
+        <input type="text" id="r-user" placeholder="Zaba Suna">
+        <input type="email" id="r-email" placeholder="Email dinka">
+        <input type="password" id="r-pass" placeholder="Lambar Sirri">
+        <button onclick="register()" style="background:#25d366;">YI RAJISTA</button>
+        <p class="link-text" onclick="showPage('login-page')">Ina da account (Login)</p>
+    </div>
+
+    <!-- 3. FORGOT PASSWORD -->
+    <div id="forgot-page" class="auth-box" style="display:none;">
+        <h2 style="color: #075e54;">Sake Saiti</h2>
+        <p style="font-size:12px;">Saka email don tura maka sabon password</p>
+        <input type="email" id="f-email" placeholder="Email dinka">
+        <button onclick="forgot()" style="background:#34b7f1;">TURA SAKO</button>
+        <p class="link-text" onclick="showPage('login-page')">Koma Baya</p>
+    </div>
+
+    <!-- 4. CHAT PAGE -->
+    <div id="chat-page">
+        <div class="header">HiraPlatform - <span id="display-name"></span></div>
+        <div class="chat-box" id="chatBox">
+            <div class="msg received">Sannu! Barka da zuwa dandalin hira.</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="msgInput" placeholder="Rubuta sako...">
+            <button onclick="sendMsg()">➤</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let username = "";
+
+    function showPage(pageId) {
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('reg-page').style.display = 'none';
+        document.getElementById('forgot-page').style.display = 'none';
+        document.getElementById('chat-page').style.display = 'none';
+        document.getElementById(pageId).style.display = (pageId === 'chat-page') ? 'flex' : 'block';
+    }
+
+    function login() {
+        let user = document.getElementById('l-user').value;
+        let pass = document.getElementById('l-pass').value;
+        if(user && pass) {
+            username = user;
+            document.getElementById('display-name').innerText = username;
+            showPage('chat-page');
+        } else { alert("Cike guraren nan!"); }
+    }
+
+    function register() {
+        alert("An yi rajista nasara! Yanzu zaka iya shiga.");
+        showPage('login-page');
+    }
+
+    function forgot() {
+        alert("An tura maka saƙon saita sabon password zuwa email ɗinka.");
+        showPage('login-page');
+    }
+
+    function sendMsg() {
+        let input = document.getElementById('msgInput');
+        let box = document.getElementById('chatBox');
+        if(input.value.trim() !== "") {
+            let msgDiv = document.createElement('div');
+            msgDiv.className = "msg sent";
+            msgDiv.innerText = input.value;
+            box.appendChild(msgDiv);
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+        }
+    }
+</script>
+
+</body>
+</html>
